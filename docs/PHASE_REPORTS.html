@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>MediVault AI | Phase reports</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#eef4f5;color:#334d62;font:10.5pt/1.37 "Segoe UI",sans-serif;counter-reset:pageNo;print-color-adjust:exact}
+section{position:relative;background:white;width:210mm;height:296.8mm;padding:14mm 17mm;break-after:page;counter-increment:pageNo}
+section:last-child{break-after:auto}
+header,footer{display:flex;align-items:center;gap:9px;color:#102e4d}
+header{padding-bottom:16px;border-bottom:2px solid #09847e}
+strong{font-size:17pt;letter-spacing:-.6px}
+small,footer{color:#536b7e;font-weight:600;font-size:8.5pt;letter-spacing:1.3px}
+small,footer span{margin-left:auto}
+footer{position:absolute;bottom:11mm;left:17mm;right:17mm;border-top:1px solid #bed6db;padding-top:11px}
+footer span:after{content:"PAGE   " counter(pageNo)}
+h1,h2,th{color:#0d2d4c}
+b,.label{color:#00736c}
+.label{margin-top:25px;letter-spacing:2px;font-size:10pt;font-weight:700}
+h1{margin:3px 0 9px;font-size:26pt;letter-spacing:-1px;line-height:1.2}
+h2{font-size:14pt;margin:17px 0 6px}
+p{margin:5px 0 10px}
+.lead{font-size:12pt}
+table{width:100%;border-collapse:collapse;font-size:10pt}
+th,td{vertical-align:top;text-align:left;border-bottom:1px solid #dce8ea;padding:7px 4px}
+th{width:27%}
+aside{background:#e8f7f5;padding:13px 18px;border-left:4px solid #078880;margin:14px 0}
+code{font:10pt Consolas,monospace;color:#0d3855}
+</style>
+<body>
+<section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 28 DEC 2026</small></header>
+<div class="label">PHASE 00 &nbsp; / &nbsp; COMPLETE</div>
+<h1>Planning and system design</h1><p class="lead">The first phase defined how patients could organize their records and control access for hospitals, clinics and caregivers in India.</p>
+<aside><b>Proposed MVP through Phase 08</b><br>A patient uploads a synthetic report, grants a verified clinician access to one version and revokes it. A repeat download must fail. The founder has yet to confirm this scope.</aside>
+<h2>Design and scope</h2>
+<table><tr><th>Architecture</th><td>A Next.js frontend calls a modular FastAPI backend. PostgreSQL and private file storage will support later phases. Backend policy checks govern every read, including future AI retrieval.</td></tr>
+<tr><th>Patient safety</th><td>Patient IDs locate records. Access requires separate authorization. Emergency exceptions remain simulation-only, with independent legal and clinical review required before real use.</td></tr>
+<tr><th>Roadmap</th><td>Phases 01 to 08 cover the foundation, identity, vault and consent. Later phases cover caregivers, emergency simulation, AI, insurance, payments, operations and release.</td></tr></table>
+<h2>Planning evidence</h2>
+<p>The initial Windows 11 workspace was empty. PowerShell inventory checks found 15.37 GiB usable RAM, 5.40 GiB available and 368.55 GiB free disk space. Git, Node.js, npm, PostgreSQL and a working Python interpreter were unavailable.</p>
+<p>Created AGENTS.md, README.md and 15 documents under docs/. These cover product requirements, architecture, data relationships, API contracts, security, threats, testing and handoff. No existing files changed.</p>
+<table><tr><th>Structural checks</th><td>17 documents, 37 internal links, 20 roadmap entries and two JSON examples passed. Seven Mermaid diagrams passed structural checks. Visual rendering was outside this review.</td></tr>
+<tr><th>Security and cost</th><td>A limited credential scan found no matches. No application ran and no Git repository existed. Additional service fees were INR 0.</td></tr></table>
+<h2>Phase handoff</h2>
+<p>Review the consent journeys and emergency decision tree in the planning documents. Phase 01 subsequently resolved the missing runtime prerequisites.</p>
+<code>docs: establish MediVault AI architecture and Phase 00 planning baseline</code>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 28 DEC 2026</small></header>
+<div class="label">PHASE 01 &nbsp; / &nbsp; COMPLETE</div>
+<h1>Project foundation</h1><p class="lead">The local prototype connects a responsive Next.js landing page to FastAPI. The connection indicator uses a live request and offers a retry if the service is unavailable.</p>
+<aside><b>Scope of the prototype</b><br>Patient records, hospital access, family sharing and AI insights appear as planned features. No patient information, authentication or database is involved.</aside>
+<h2>Implementation</h2>
+<table><tr><th>Backend</th><td>Added backend/app with typed settings, response schemas, versioned routes, explicit CORS, request IDs and safe errors. Added tests, pinned requirements and Ruff configuration.</td></tr>
+<tr><th>Frontend</th><td>Added frontend/src, original SVG artwork, a typed API client, a five-second timeout and 30-second status refresh. Added the npm lockfile, lint rules and strict TypeScript settings.</td></tr>
+<tr><th>Windows scripts</th><td>Added setup.ps1, start-backend.ps1, start-frontend.ps1, test.ps1 and common.ps1 under scripts/. Added ignore rules, editor settings and three environment examples.</td></tr>
+<tr><th>Documentation</th><td>Updated README, architecture, API contracts, stack, decisions, progress, test report, known issues, changelog and handoff.</td></tr></table>
+<h2>Verified environment</h2>
+<p>The founder approved project-local Python 3.14.11 because newer Python 3.12 security releases lacked Windows installers. The tools use the ignored .tools folder without system-wide upgrades.</p>
+<table><tr><th>Toolchain</th><td>Windows 11 x64, PowerShell 5.1, Git 2.56.1.windows.2, Python 3.14.11, pip 26.3, Node.js 24.24.0 and npm 11.21.3.</td></tr>
+<tr><th>Backend packages</th><td>FastAPI 0.169.1, Uvicorn 0.58.0, pydantic-settings 2.16.4, pytest 9.2.0, HTTPX 0.29.0, pytest-cov 7.1.0 and Ruff 0.17.8.</td></tr>
+<tr><th>Frontend packages</th><td>Next.js 16.5.3, React 19.3.1, TypeScript 5.9.3, Tailwind CSS 4.3.5, PostCSS 8.5.35 and ESLint 9.39.4.</td></tr></table>
+<h2>Operating cost</h2><p>INR 0 in additional software and service fees. Existing hardware, internet and electricity are excluded. No paid provider was configured.</p>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 28 DEC 2026</small></header>
+<div class="label">PHASE 01 &nbsp; / &nbsp; VERIFICATION</div>
+<h1>Test results and handoff</h1><p class="lead">All 17 backend tests passed. Both local services started, the frontend production build succeeded and the browser recovered from a failed connection.</p>
+<h2>Checks performed</h2>
+<table><tr><th>Backend</th><td>python -m pytest passed 17 of 17 tests. Ruff lint and format checks passed. Tests covered settings, schemas, request IDs, CORS, production restrictions and safe 404, 422 and 500 responses.</td></tr>
+<tr><th>API</th><td>GET /, /api/v1/health, /api/v1/ready and /docs returned HTTP 200. Swagger displayed three operations. Readiness reported zero external dependencies.</td></tr>
+<tr><th>Frontend</th><td>npm run lint, npm run typecheck and npm run build passed. The PowerShell setup and test scripts completed successfully.</td></tr>
+<tr><th>Browser</th><td>Chrome showed the unavailable state with the API stopped. In a separate test, restoring network access and clicking Retry connected to the live API. No uncaught page errors occurred.</td></tr>
+<tr><th>Visual review</th><td>Reviewed screenshots at 1366 × 900 and 390 × 844. Automated checks found no horizontal overflow at those widths or at 320 pixels. Physical mobile devices remain untested.</td></tr></table>
+<h2>Security and limitations</h2>
+<p>Both services listened on IPv4 loopback. Only the configured browser origin received CORS permission. Git ignored local tools, credentials and private storage samples. The candidate file scan found no matching credential patterns.</p>
+<p>npm audit reported zero vulnerabilities. PyPI listed zero advisories for 29 installed distributions at review time. ESLint 9 is deprecated but required by plugin compatibility. Starlette warned about its HTTPX test integration. Neither warning blocked testing.</p>
+<h2>How to verify locally</h2>
+<p>Run both start scripts in separate PowerShell windows. Open <code>http://localhost:3000</code> and <code>http://localhost:8000/docs</code>. Stop the backend, reload the homepage, restart the backend and select Retry connection. See README.md for the exact commands.</p>
+<aside><b>Next decision &nbsp; / &nbsp; Phase 02 requires founder approval</b><br>Database Foundation has not started. No critical Phase 01 blocker remains. The branch <code>feature/phase-01-foundation</code> has no commits or pushes.</aside>
+<code>Suggested commit &nbsp; feat: initialize MediVault AI project foundation</code>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 28 DEC 2026</small></header>
+<div class="label">PHASE 01 &nbsp; / &nbsp; COMPLETE</div>
+<h1>Project foundation checklist</h1>
+<p class="lead">All 11 items verified. The live service checks confirm the local prototype was connected at the time of review.</p>
+<table><tr><td style="width:5%;font-size:14pt;color:#00736c">&#10003;</td><th style="width:38%">Environment verified</th><td>Windows 11 x64, Node.js 24.24.0, npm 11.21.3 and Git 2.56.1.</td></tr>
+<tr><td style="width:5%;font-size:14pt;color:#00736c">&#10003;</td><th style="width:38%">Repository structure created</th><td>Backend, frontend, documentation and PowerShell scripts are in place.</td></tr>
+<tr><td style="width:5%;font-size:14pt;color:#00736c">&#10003;</td><th style="width:38%">Python virtual environment configured</th><td>The backend virtual environment runs Python 3.14.11.</td></tr>
+<tr><td style="width:5%;font-size:14pt;color:#00736c">&#10003;</td><th style="width:38%">FastAPI backend running</th><td>The live health endpoint returned healthy for medivault-backend 0.1.0.</td></tr>
+<tr><td style="width:5%;font-size:14pt;color:#00736c">&#10003;</td><th style="width:38%">Next.js frontend running</th><td>The homepage returned HTTP 200 at localhost:3000.</td></tr>
+<tr><td style="width:5%;font-size:14pt;color:#00736c">&#10003;</td><th style="width:38%">Professional landing page created</th><td>Desktop and mobile screenshots reviewed. Planned features are labeled.</td></tr>
+<tr><td style="width:5%;font-size:14pt;color:#00736c">&#10003;</td><th style="width:38%">Frontend connected to backend</th><td>Chrome displayed Backend connected after a live API request.</td></tr>
+<tr><td style="width:5%;font-size:14pt;color:#00736c">&#10003;</td><th style="width:38%">Automated tests passed</th><td>17 of 17 backend tests passed. Ruff, ESLint, TypeScript and the production build passed.</td></tr>
+<tr><td style="width:5%;font-size:14pt;color:#00736c">&#10003;</td><th style="width:38%">Security review completed</th><td>Reviewed loopback bindings, CORS, error handling, dependencies and Git exclusions.</td></tr>
+<tr><td style="width:5%;font-size:14pt;color:#00736c">&#10003;</td><th style="width:38%">Documentation updated</th><td>Setup, test results, known issues, progress and handoff are recorded.</td></tr>
+<tr><td style="width:5%;font-size:14pt;color:#00736c">&#10003;</td><th style="width:38%">Git changes reviewed</th><td>Reviewed untracked files and ignore rules. No commit or push was made.</td></tr></table>
+<aside><b>Review scope</b><br>Test and security results come from the Phase 01 verification run. They cover local development only. Phase 02 requires separate approval.</aside>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 28 DEC 2026</small></header>
+<div class="label">PHASE 02 &nbsp; / &nbsp; PENDING INSTALLATION</div>
+<h1>PostgreSQL database foundation</h1>
+<p class="lead">The Phase 01 regression suite passed. Phase 02 is approved and paused at Step 02 until the founder installs PostgreSQL on Windows.</p>
+<aside><b>What is missing</b><br>No PostgreSQL server, Windows service, registered installation or psql executable was detected. Port 5432 had no listener. Neither 127.0.0.1 nor ::1 accepted a connection.</aside>
+<h2>Pre-implementation checks</h2>
+<table>
+<tr><th>Application</th><td>Python 3.14.11 in the existing virtual environment. The backend returned healthy and the homepage returned HTTP 200.</td></tr>
+<tr><th>Regression suite</th><td>scripts/test.ps1 exited successfully. All 17 tests, Ruff lint and formatting, ESLint, TypeScript and the production build passed. The existing Starlette test client warning remains.</td></tr>
+<tr><th>Database work</th><td>Pending. No new dependencies, roles, databases, tables, migrations or seed data. PostgreSQL integration and rollback tests are blocked.</td></tr>
+<tr><th>Git and cost</th><td>No commit or push. Application files unchanged. No paid services or new software installed.</td></tr>
+</table>
+<h2>Manual installation on Windows</h2>
+<p>1. Open <a href="https://www.postgresql.org/download/windows/">PostgreSQL Windows installers</a>. Follow the EDB link and select the latest supported PostgreSQL 18.x Windows x86-64 installer.</p>
+<p>2. Run the installer as administrator. Select PostgreSQL Server and Command Line Tools. Skip pgAdmin 4 and Stack Builder. Keep the default installation and data folders.</p>
+<p>3. Set a unique password for the postgres administrator. Keep it local. Use port 5432 and the default locale. Do not open inbound firewall access.</p>
+<p>4. Open PowerShell and verify the service and local listener. If any address other than 127.0.0.1 or ::1 appears, pause before database setup.</p>
+<code>Get-Service *postgres*<br>Get-NetTCPConnection -LocalPort 5432 -State Listen<br>&amp; "C:\Program Files\PostgreSQL\18\bin\pg_isready.exe" -h 127.0.0.1 -p 5432</code>
+<h2>Resume point</h2>
+<p>Confirm installation without sharing credentials. Recheck server availability and local bindings before dependency installation. Phase 03 remains outside the approved scope.</p>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 28 DEC 2026</small></header>
+<div class="label">PHASE 02 &nbsp; / &nbsp; IN PROGRESS</div>
+<h1>Database foundation checklist</h1>
+<p class="lead">3 of 17 checks complete. PostgreSQL is now installed. This update supersedes the installation notice on page 5.</p>
+<table><tr><th style="width:22%;padding:6px"><b>✓ Verified</b></th><td style="padding:6px">PostgreSQL environment verified</td></tr>
+<tr><th style="width:22%;padding:6px">Pending</th><td style="padding:6px">Development and test databases configured</td></tr>
+<tr><th style="width:22%;padding:6px">Pending</th><td style="padding:6px">Secure database roles created</td></tr>
+<tr><th style="width:22%;padding:6px">Pending</th><td style="padding:6px">SQLAlchemy and Psycopg configured</td></tr>
+<tr><th style="width:22%;padding:6px">Pending</th><td style="padding:6px">Alembic configured</td></tr>
+<tr><th style="width:22%;padding:6px">Pending</th><td style="padding:6px">Database models created</td></tr>
+<tr><th style="width:22%;padding:6px">Pending</th><td style="padding:6px">Relationships and constraints verified</td></tr>
+<tr><th style="width:22%;padding:6px">Pending</th><td style="padding:6px">Patient ID generator implemented</td></tr>
+<tr><th style="width:22%;padding:6px">Pending</th><td style="padding:6px">Repository layer implemented</td></tr>
+<tr><th style="width:22%;padding:6px">Pending</th><td style="padding:6px">Initial migration successful</td></tr>
+<tr><th style="width:22%;padding:6px">Pending</th><td style="padding:6px">Synthetic seed data verified</td></tr>
+<tr><th style="width:22%;padding:6px">Pending</th><td style="padding:6px">Database readiness API working</td></tr>
+<tr><th style="width:22%;padding:6px">Pending</th><td style="padding:6px">Database integration tests passed</td></tr>
+<tr><th style="width:22%;padding:6px"><b>✓ Verified</b></th><td style="padding:6px">Phase 01 regression tests passed</td></tr>
+<tr><th style="width:22%;padding:6px">Pending</th><td style="padding:6px">Security review completed</td></tr>
+<tr><th style="width:22%;padding:6px">Pending</th><td style="padding:6px">Documentation and ER diagram updated</td></tr>
+<tr><th style="width:22%;padding:6px"><b>✓ Verified</b></th><td style="padding:6px">Git changes reviewed</td></tr></table>
+<aside><b>Local service verified. Database access remains unverified.</b><br>The PostgreSQL 18 service is running. The psql client reports 18.7 and pg_isready found the server accepting connections at 127.0.0.1:5432. A noninteractive administrator query did not connect.</aside>
+<h2>Security review remains open</h2>
+<p>The server listens on 0.0.0.0 and ::. Verify that the instance is dedicated to local development before limiting it to loopback and restarting. Remote reachability was not tested.</p>
+<p>All 17 Phase 01 tests passed during preflight. Git has no commits. The file inventory and empty diffs were reviewed. Database tests have not run.</p>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 28 DEC 2026</small></header>
+<div class="label">PHASE 02 &nbsp; / &nbsp; DATABASE FOUNDATION</div>
+<h1>PostgreSQL integration verified</h1>
+<p class="lead">The local FastAPI service now checks PostgreSQL before declaring readiness. Two synthetic user and patient pairs were saved and read back in each database.</p>
+<aside><b>28 tests passed &nbsp; · &nbsp; 8 of 8 local security checks passed</b><br>The Windows regression suite also passed lint, formatting, TypeScript and the production frontend build. No recurring software cost was added.</aside>
+<h2>What changed</h2>
+<table>
+<tr><th>Configuration</th><td>backend/app/core/config.py and database.py select separate local credentials and synchronous connection pools. main.py disposes the pool at shutdown.</td></tr>
+<tr><th>Persistence</th><td>models.py and repositories.py define users and patients, generate UUIDv4 identifiers, normalize logins and support synthetic seed and lookup operations.</td></tr>
+<tr><th>Migration</th><td>setup_database.py and migrations/ apply Alembic revision 0001 using a separate administrator connection. The application cannot change the schema.</td></tr>
+<tr><th>Health API</th><td>The readiness handler and response schema report 200 when both tables are accessible and 503 when unavailable. Liveness stays independent.</td></tr>
+<tr><th>Verification</th><td>tests/test_database.py and tests/test_health.py cover successful operations, invalid input, denied privileges, connection failure and recovery.</td></tr>
+</table>
+<h2>Local architecture</h2>
+<p>Python 3.14.11 on Windows x64 runs SQLAlchemy 2.1.10, Psycopg 3.3.11 and Alembic 1.20.1 against PostgreSQL 18. The existing virtual environment contains the pinned wheels. No cloud service or additional hardware is required.</p>
+<p>Only the database administrator manages the schema. Each restricted application role can read and insert rows on its own two tables. No public patient routes exist.</p>
+<h2>Scope</h2>
+<p>This milestone covers synthetic local development. Authentication, clinical data and production deployment remain outside its scope.</p>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 28 DEC 2026</small></header>
+<div class="label">PHASE 02 &nbsp; / &nbsp; ACCEPTANCE EVIDENCE</div>
+<h1>Failure and recovery checks</h1>
+<p class="lead">The following results supersede the earlier installation and preflight snapshots.</p>
+<table>
+<tr><th>Local access</th><td>Only 127.0.0.1 and ::1 listen on port 5432. All six inspected authentication rules use SCRAM. A valid application login succeeded and an incorrect password failed.</td></tr>
+<tr><th>Role boundaries</th><td>The application is not a superuser. Test attempts to create a table, update or delete rows and read migration metadata were denied.</td></tr>
+<tr><th>Data integrity</th><td>Duplicate logins, unnormalized logins, missing users and duplicate patient links failed as expected. Repeating the seed produced no duplicates.</td></tr>
+<tr><th>Reversibility</th><td>Only the newly created medivault_test database underwent downgrade. Both tables disappeared and the second upgrade succeeded. Development received only the forward migration.</td></tr>
+<tr><th>Availability</th><td>Live HTTP probes returned 200. A connection to a non-listening local port returned 503 at readiness while health stayed 200. Restoring the working pool returned readiness to 200.</td></tr>
+</table>
+<h2>How to verify locally</h2>
+<p>Run <code>scripts/test.ps1</code> from the workspace root. Expect 28 passes and no skips. Start the backend with <code>scripts/start-backend.ps1</code> and check <code>/api/v1/ready</code> on port 8000. Keep local environment files private.</p>
+<aside><b>Known limitations</b><br>Integration tests skip without the test credentials. The existing Starlette TestClient warning remains. The connection failure exercise left the Windows service running. Production resilience was outside scope.</aside>
+<h2>Founder decision</h2>
+<p>The existing branch has no commits. Git ignores local credentials and generated reports. No commit, branch change or push was made. The next proposed phase covers authentication and sessions, subject to separate approval.</p>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 28 DEC 2026</small></header>
+<div class="label">PHASE 03 &nbsp; / &nbsp; AUTHENTICATION</div>
+<h1>Local sign-in and recovery</h1>
+<p class="lead">Eight backend routes support registration, mock verification, sign-in, session inspection, refresh, logout and two-step password recovery for synthetic accounts.</p>
+<aside><b>39 tests passed &nbsp; · &nbsp; 11 authentication tests &nbsp; · &nbsp; No skips</b><br>Both local PostgreSQL databases received forward migrations. The original synthetic patient accounts remain unable to sign in.</aside>
+<h2>How the backend handles credentials</h2>
+<table>
+<tr><th>Registration</th><td>Only synthetic .invalid addresses are accepted. A local command supplies the development code. It expires in five minutes and permits five guesses. No external messages are sent.</td></tr>
+<tr><th>Password storage</th><td>Argon2id uses 64 MiB and three passes. A process allows two concurrent hashes. The new credentials table keeps authentication separate from patient records.</td></tr>
+<tr><th>Sessions</th><td>The browser receives Secure, HttpOnly, SameSite=Strict cookies. PostgreSQL holds token digests. Access lasts ten minutes and requires an active session. A family expires after seven days.</td></tr>
+<tr><th>Revocation</th><td>Refresh replaces both tokens. A repeated refresh revokes the family. Logout revokes the current family. Password recovery closes every session for that account.</td></tr>
+<tr><th>Audit</th><td>Application roles can insert request IDs, operations and outcomes. They cannot read or change the event history. If the write fails, the transaction rolls back and the API withholds cookies.</td></tr>
+</table>
+<h2>Implementation</h2>
+<p>The authentication endpoint module handles cookies, request validation and origin checks. The service in app/modules/auth.py handles sessions and proofs. Revisions 0002 and 0003 add six tables and limited grants.</p>
+<p>Approved Windows wheels include argon2-cffi 25.1.0, bindings 26.2.0, cffi 2.1.1 and pycparser 3.12. No new service or software fees were incurred.</p>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 28 DEC 2026</small></header>
+<div class="label">PHASE 03 &nbsp; / &nbsp; VERIFICATION</div>
+<h1>What the tests established</h1>
+<p class="lead">Tests used the isolated PostgreSQL test database and an HTTPS test client. A separate loopback server verified readiness and anonymous session denial.</p>
+<table>
+<tr><th>Account checks</th><td>Valid registration and login succeeded. Invalid passwords, duplicate verification, wrong-purpose proofs and unexpected fields were rejected. Recovery initiation returned the same response shape for known and unknown accounts.</td></tr>
+<tr><th>Abuse controls</th><td>Tests reached the OTP attempt limit and login and recovery throttles. Missing custom headers and foreign origins were denied. The production configuration refused mock authentication.</td></tr>
+<tr><th>Session checks</th><td>Expired access failed. Valid refresh restored access. Spent tokens revoked the family. Logout and password replacement invalidated previously issued credentials.</td></tr>
+<tr><th>Failure handling</th><td>A simulated audit failure returned 503 without setting cookies or retaining a session. The live server returned readiness 200 and anonymous session 401 with no-store.</td></tr>
+<tr><th>Regression</th><td>Ruff, ESLint, strict TypeScript and Next.js production build passed. The existing Starlette TestClient deprecation warning remains.</td></tr>
+</table>
+<h2>Verification and limits</h2>
+<p>Run <code>scripts/test.ps1</code> from the root. See README.md for local mock delivery. Anyone holding the private development key and challenge identifier can derive a code. Keep the key and both environment files outside Git.</p>
+<aside><b>Local development only</b><br>Privileged MFA is documented as a design. Real delivery, browser sign-in, data retention automation, load testing and production review remain outside this milestone.</aside>
+<h2>Next decision</h2>
+<p>Phase 04 covers the responsive frontend, forms and routing. Work awaits founder approval. No commits, branch changes or pushes were made.</p>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 28 DEC 2026</small></header>
+<div class="label">PHASE 04 &nbsp; / &nbsp; FRONTEND</div>
+<h1>Sign-in from the browser</h1>
+<p class="lead">A visitor can register a fictional account, verify a local code, sign in, reset a forgotten password and sign out through the responsive web interface.</p>
+<aside><b>All three roadmap checks passed in Chrome</b><br>Keyboard login worked. Sign-in worked at a mobile viewport width. Anonymous visitors were redirected away from the account page.</aside>
+<h2>What changed</h2>
+<table>
+<tr><th>Public site</th><td>The homepage and shared navigation link to the planned workflow, hospital information, about and contact pages, draft privacy notice and terms. The footer retains the live API status and retry control.</td></tr>
+<tr><th>Forms</th><td>AuthForm.tsx handles registration, verification, sign-in and password recovery. Instructions identify the mock code and explain how to obtain it locally. The API sends no email.</td></tr>
+<tr><th>Account</th><td>Next.js asks FastAPI to validate the session before displaying signed-in status. The account page supports sign-out. No medical records or profile data appear.</td></tr>
+<tr><th>Session client</th><td>services/auth.ts sends credentials to loopback addresses only. Web Locks coordinate renewal. JavaScript does not read the session cookies.</td></tr>
+<tr><th>Visual design</th><td>Shared CSS uses the existing navy and teal palette, shield and vault illustration. Narrow screens prioritize the form, labels and feedback.</td></tr>
+</table>
+<h2>Try the local prototype</h2>
+<p>Start the backend and frontend using the PowerShell scripts in README.md. Open <code>http://localhost:3000/register</code>. Use a fictional address ending in .invalid and a unique test password of 15 to 128 characters.</p>
+<p>Run the mock command shown on the verification screen from the backend folder. Enter the challenge identifier locally and type the resulting six digits into the form. After verification, sign in to the account page.</p>
+<p><b>Cost</b> &nbsp; Existing Next.js, React, TypeScript, Chrome and Playwright tools were reused. No additional service fees or installations.</p>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 28 DEC 2026</small></header>
+<div class="label">PHASE 04 &nbsp; / &nbsp; BROWSER VERIFICATION</div>
+<h1>Evidence and limits</h1>
+<p class="lead">The production frontend build ran against a local FastAPI fixture. PostgreSQL rolled back the browser test transaction after the run.</p>
+<table>
+<tr><th>Desktop</th><td>At 1366 × 900, Chrome completed registration, mock verification, rejection of the wrong password and successful sign-in using Tab and Enter. Keyboard focus remained visible.</td></tr>
+<tr><th>Session lifecycle</th><td>Removing the access cookie exercised refresh. Chrome received a replacement Secure, HttpOnly cookie. Logout returned to sign-in and anonymous account navigation remained blocked.</td></tr>
+<tr><th>Mobile layout</th><td>At 390 × 844, password recovery, sign-in with the replacement password and logout passed. Ten public and authentication routes fit within 320 pixels without horizontal scrolling.</td></tr>
+<tr><th>Failure handling</th><td>A simulated network failure displayed an accessible error. The first automated retry timed out. Waiting for the exact failed-password feedback resolved the timing issue.</td></tr>
+<tr><th>Contrast</th><td>Against white, the teal action measured 5.08 to 1, muted text 6.33 to 1 and the input focus outline 6.28 to 1.</td></tr>
+<tr><th>Regression</th><td>39 backend tests passed. Ruff, ESLint, strict TypeScript and production build checks passed. The existing Starlette deprecation warning remains.</td></tr>
+</table>
+<h2>Repeat the checks</h2>
+<p>Run <code>scripts/test.ps1</code>, then run <code>scripts/check-auth.cjs</code> with the portable Node runtime and both ports free. The test harness starts temporary local servers. See TEST_REPORT.md for commands and coverage.</p>
+<aside><b>Scope of verification</b><br>Mobile results use Chrome viewport emulation. Other browsers, physical devices, screen readers and concurrent tabs remain untested. No pricing, support address or clinical capability was published.</aside>
+<h2>Next decision</h2>
+<p>Phase 05 would introduce patient profiles, identifiers, contacts, timeline and dashboard. It requires separate approval. Git remains on the original branch with no commits or pushes.</p>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 28 DEC 2026</small></header>
+<div class="label">PHASE 05 &nbsp; / &nbsp; PATIENT DASHBOARD</div>
+<h1>A private patient workspace</h1>
+<p class="lead">After signing in, a test patient can review their unique ID, edit personal details, manage fictional contacts and choose how the dashboard displays dates and identifiers.</p>
+<aside><b>Two patients verified &nbsp; · &nbsp; 42 tests passed &nbsp; · &nbsp; No skips</b><br>Each account saw its own profile and an empty timeline. The backend denied attempts to change another patient’s contacts or save an outdated profile.</aside>
+<h2>What patients can do</h2>
+<table>
+<tr><th>Overview</th><td>Review the patient card, personal details, contact list and medical timeline together. The card shows only the final four characters of the ID until the patient chooses to reveal it.</td></tr>
+<tr><th>Profile</th><td>Save a fictional display name, date of birth and city. All three fields are optional. Information persists after sign-out and login.</td></tr>
+<tr><th>Contacts</th><td>Add and edit up to five fictional contacts. Confirm removal to archive a contact. No messages are sent, and the contact receives no account access.</td></tr>
+<tr><th>Timeline</th><td>Read the latest entries belonging to this patient. An empty timeline explains that no records are available. Uploading files requires a later phase.</td></tr>
+<tr><th>Settings</th><td>Choose whether the full identifier appears by default and switch between written and numeric dates.</td></tr>
+</table>
+<h2>Implementation</h2>
+<p>Migration 0004 preserved existing patient UUIDs and added profile, contact and timeline tables. Registration now creates a linked patient and profile during verification. The application roles can read timeline entries but cannot write them.</p>
+<p>The Next.js dashboard uses the existing /account route. FastAPI verifies each request against the active session. PostgreSQL checks ownership through the patient link. Loading a profile requires no patient ID from the browser.</p>
+<p><b>Cost</b> &nbsp; The existing local software and hardware were sufficient. No dependency or service was added.</p>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 28 DEC 2026</small></header>
+<div class="label">PHASE 05 &nbsp; / &nbsp; VERIFICATION</div>
+<h1>Patient isolation and recovery</h1>
+<p class="lead">The test suite checked normal use, access denial and the behavior of patient requests when the audit service failed.</p>
+<table>
+<tr><th>Identity</th><td>Two verified accounts received distinct UUIDs. Both timelines were empty. Editing one profile left the other unchanged. Signing out invalidated the original cookies.</td></tr>
+<tr><th>Permissions</th><td>Requests without a session returned 401. Foreign contact edits and removals returned 404. The API rejected unexpected fields and unapproved origins.</td></tr>
+<tr><th>Conflicting edits</th><td>A version check rejected outdated writes. The API also rejected duplicate active contact addresses and a sixth contact.</td></tr>
+<tr><th>Audit outage</th><td>Simulated failure withheld private reads and rolled back an attempted profile change. The original data remained available after recovery.</td></tr>
+<tr><th>Browser</th><td>Chrome verified profile and preference persistence, ID masking and reveal, contact edits and removal confirmation. All five workspace views fit a 320-pixel viewport. Desktop and mobile screenshots were reviewed.</td></tr>
+<tr><th>Regression</th><td>42 tests passed. Ruff, ESLint, strict TypeScript and the production build passed. The existing Starlette TestClient warning remains.</td></tr>
+</table>
+<h2>Repeat the checks</h2>
+<p>Run <code>scripts/test.ps1</code> and then <code>scripts/check-auth.cjs</code> with the portable Node runtime. The Chrome fixture starts temporary servers and rolls back its synthetic data. See TEST_REPORT.md for commands and limitations.</p>
+<aside><b>Local synthetic use only</b><br>Mobile verification used Chrome viewports. The workspace provides no real emergency response, medical advice, record uploads or external integrations.</aside>
+<h2>Next decision</h2>
+<p>Phase 06 covers the private document vault. Agree on file scanning before enabling uploads. No branch changes, commits or pushes were made.</p>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 06 &nbsp; / &nbsp; PATIENT WORKSPACE</div>
+<h1>Private document vault</h1>
+<p class="lead">A patient can upload a synthetic document, track each version and download it after local checks pass.</p>
+<table>
+<tr><th>Upload</th><td>Open Vault in the account dashboard. Choose a title, category and document date. Upload one PDF, JPG or PNG up to 5 MiB.</td></tr>
+<tr><th>Quarantine</th><td>FastAPI checks the session and file metadata. PostgreSQL stores the encrypted version as pending. ClamAV scans the bytes, then a separate process checks the document structure.</td></tr>
+<tr><th>Release</th><td>Only a ready version can be downloaded. A blocked scan can be retried. A rejected file stays unavailable. The timeline shows documents with at least one ready version.</td></tr>
+<tr><th>History</th><td>A patient can add a version without losing earlier files. Duplicate checks apply within the patient's own vault. Recent activity shows uploads, scan results, downloads and deletion requests.</td></tr>
+<tr><th>Removal</th><td>Requesting deletion hides all versions and removes the timeline entry immediately. Encrypted bytes, metadata and audit history remain pending retention review.</td></tr>
+</table>
+<h2>Local implementation</h2>
+<p>The existing Next.js dashboard calls owner-only FastAPI routes. Revision 0005 stores records, versions and events. Windows DPAPI binds the encrypted file to the local account. Downloads check the patient, parent record, version state and checksum.</p>
+<aside><b>Synthetic files only</b><br>Keep scanner definitions current. An interrupted job may need a manual retry. The app has no automated purge or tested account recovery for encrypted files.</aside>
+<p>The existing Windows tools were sufficient. No new installation, external service or paid usage was required.</p>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 06 &nbsp; / &nbsp; VERIFICATION</div>
+<h1>Vault access and isolation</h1>
+<p class="lead">All 52 backend tests passed without skips. Chrome completed a live upload and download using a generated PNG.</p>
+<table>
+<tr><th>File checks</th><td>Local ClamAV and parser checks accepted synthetic PDF, JPEG and PNG samples. Tests also covered mismatched formats, encrypted PDFs, empty files and oversize uploads.</td></tr>
+<tr><th>Isolation</th><td>A second patient could not inspect, download, replace or delete the first patient's record. Both patients could independently store identical bytes.</td></tr>
+<tr><th>Failures</th><td>Tests simulated scan outcomes and an audit outage. Pending, blocked and rejected versions stayed unavailable. A failed audit write withheld the download.</td></tr>
+<tr><th>Chrome</th><td>The download button stayed hidden while scanning. Downloaded bytes matched the source. Deletion removed the vault and timeline entries and appeared in activity.</td></tr>
+<tr><th>Regression</th><td>Ruff, ESLint, TypeScript and the production build passed. Chrome also checked authentication, recovery, network failure and 320-pixel layouts. The existing Starlette test warning remains.</td></tr>
+</table>
+<h2>Changes and reproduction</h2>
+<p>The vault code and tables were already present. This review added early denial logging in records.py, readiness checks in database.py and regression cases in test_vault.py. No migration was run.</p>
+<p>Run <code>scripts/test.ps1</code> and then <code>scripts/check-auth.cjs</code> with portable Node. The browser fixture rolls back synthetic data. See TEST_REPORT.md for commands and limits.</p>
+<h2>Founder decision</h2>
+<p>Phase 07 covers organization onboarding and staff controls. Patient access requires a later consent workflow. No branch change, commit or push was made.</p>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 07 &nbsp; / &nbsp; ORGANIZATION ONBOARDING</div>
+<h1>Clinic and hospital teams</h1>
+<p class="lead">The Teams tab supports synthetic organization registration, staff onboarding and patient confirmation. Clinical records stay private.</p>
+<table>
+<tr><th>Application</th><td>Register a fictional hospital or clinic and enroll a passkey. A trusted local operator checks the organization, applicant, role and key reference. Approval of the founding administrator verifies the organization.</td></tr>
+<tr><th>Invitations</th><td>An administrator invites an existing test account as a doctor, receptionist or nurse. Invitations expire after 24 hours. Each accepted membership requires its own review.</td></tr>
+<tr><th>Staff sign-in</th><td>The backend verifies the passkey and issues a five-minute staff cookie tied to the login session and membership. Every privileged request checks current eligibility. Deactivation ends access immediately.</td></tr>
+<tr><th>Patient matching</th><td>Doctors and receptionists can submit an exact patient ID. Known and unknown IDs both return a pending request. Only the patient can confirm the match in Teams within ten minutes.</td></tr>
+<tr><th>Preparation</th><td>After confirmation, the requesting doctor can choose a document category. The draft contains no file. Nurses have no assigned tasks and administrators cannot use patient lookup.</td></tr>
+</table>
+<h2>Local implementation</h2>
+<p>FastAPI checks staff actions against PostgreSQL membership and session data. Revision 0006 added eight tables. The approved WebAuthn library verifies browser credentials locally. The existing development OTP cannot unlock staff privileges.</p>
+<aside><b>Identity confirmation is separate from consent</b><br>Staff cannot read a patient's vault or submit encounter files. The local operator is trusted and shares the application's database role. This setup is limited to synthetic exercises.</aside>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 07 &nbsp; / &nbsp; VERIFICATION</div>
+<h1>Staff access checks</h1>
+<p class="lead">All 59 backend tests passed without skips. Chrome exercised the complete administrator and doctor workflow in two browser contexts.</p>
+<table>
+<tr><th>Browser</th><td>Chrome used virtual authenticators and the real server verifier. The test operator approved both memberships. The doctor accepted the invitation and requested a match. The patient confirmed it, and the doctor prepared a draft.</td></tr>
+<tr><th>Denials</th><td>The next request after deactivation failed. Tests blocked unverified, foreign and inactive members. They checked role restrictions, invalid passkey proofs, challenge replay, expiry and password recovery.</td></tr>
+<tr><th>Database</th><td>The forward migration succeeded in test and development. Both local roles can insert review decisions but cannot update them. Neither role can delete rows from the eight new tables.</td></tr>
+<tr><th>Regression</th><td>Ruff, ESLint, TypeScript and the production build passed. The vault and account checks passed again. One existing Starlette warning remains. No physical passkey or live patient was used.</td></tr>
+</table>
+<h2>Repeat the checks</h2>
+<p>Run <code>scripts/test.ps1</code> followed by <code>scripts/check-auth.cjs</code> with portable Node. The Chrome fixture rolls back its synthetic transaction. For manual review, follow README.md and run <code>review_staff.py</code> from backend.</p>
+<h2>Remaining decisions</h2>
+<p>Phase 08 needs approval for consent, version-specific grants, expiration and revocation. Production identity checks and independent recovery remain open. Expired invitations cannot yet be reissued for the same membership.</p>
+<p><b>Cost and Git</b> &nbsp; No purchase or service fee. No branch change, commit or push.</p>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 08 &nbsp; / &nbsp; PATIENT CONSENT</div>
+<h1>Sharing one document version</h1>
+<p class="lead">A patient can give a named doctor time-limited access to a specific version. The patient decides separately whether the doctor may add a document.</p>
+<table>
+<tr><th>Request</th><td>After a confirmed match, the requesting doctor prepares a category and chooses encounter review or follow-up. Each draft allows one read request and one upload request. The clinician cannot browse the vault.</td></tr>
+<tr><th>Decision</th><td>In Teams, review the doctor, organization, category, purpose and deadline. Reject the request or select one ready version. The patient may shorten the requested interval. The maximum is 24 hours from the request.</td></tr>
+<tr><th>Download</th><td>The backend checks the current staff session, membership, organization, passkey enrollment, purpose, permission and version on each download. A new version needs its own permission.</td></tr>
+<tr><th>Contribution</th><td>One upload approval allows one new document in the agreed category. The vault records the doctor as uploader and scans the file before release. A submission consumes permission even if the scan later fails.</td></tr>
+<tr><th>Withdrawal</th><td>Revocation stops subsequent reads and writes. Access history shows requests, decisions, downloads, submitted files and relevant denials. A copy already downloaded cannot be recalled.</td></tr>
+</table>
+<h2>Implementation</h2>
+<p>FastAPI applies the consent policy to both actions. PostgreSQL revision 0007 records decisions and an append-only event history. The Next.js Teams view presents separate controls for patients and doctors.</p>
+<aside><b>Synthetic prototype only</b><br>Use fictional accounts and documents. A match identifies the account for a request. It grants no record access on its own. Real clinical processing and production deployment remain outside this phase.</aside>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 08 &nbsp; / &nbsp; VERIFICATION</div>
+<h1>Access after withdrawal</h1>
+<p class="lead">All 65 backend tests passed without skips. Chrome verified the two-account workflow with virtual passkeys and local file scanning.</p>
+<table>
+<tr><th>Browser</th><td>A doctor submitted a synthetic PNG under upload permission. After scanning, the patient shared that version. The download matched the original bytes. After revocation the same control returned a denial, visible in patient history.</td></tr>
+<tr><th>Isolation</th><td>The same doctor held verified memberships at two clinics. Neither read nor upload permission worked through the second clinic. Tests also denied a foreign patient version, an unselected version and a different purpose.</td></tr>
+<tr><th>Failure checks</th><td>Simulated audit failure withheld the download and rolled back an approval. Tests covered rejected and expired requests, deleted documents, revoked unused uploads, duplicate submissions and private history pagination.</td></tr>
+<tr><th>Rate limit</th><td>A test reached the ordinary write limit before revocation. Withdrawal now has its own limit of 60 requests per IP per minute. A regression test confirmed withdrawal still worked after ordinary writes were throttled.</td></tr>
+<tr><th>Regression</th><td>Ruff, ESLint, TypeScript and production build passed. Both databases passed readiness checks and denied runtime changes to existing history. The existing Starlette test warning remains.</td></tr>
+</table>
+<h2>Reproduce locally</h2>
+<p>Run <code>scripts/test.ps1</code> followed by <code>scripts/check-auth.cjs</code> with portable Node. The Chrome fixture rolls back synthetic data. README.md describes the manual journey. TEST_REPORT.md records the commands and limits.</p>
+<h2>Founder review</h2>
+<p>The proposed synthetic MVP journey is verified. Phase 09 would add trusted caregivers and requires separate approval. No new dependency, service fee, branch change, commit or push.</p>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 09 &nbsp; / &nbsp; FAMILY ACCESS</div>
+<h1>Trusted caregivers</h1>
+<p class="lead">A patient can invite up to two registered synthetic accounts to download selected document versions. Each invitation has its own deadline.</p>
+<table>
+<tr><th>Choose</th><td>In Family, enter the caregiver's test address and select one to ten ready versions. Access lasts up to 24 hours from the invitation. New versions stay private.</td></tr>
+<tr><th>Accept</th><td>The recipient signs in and confirms their account password. The invitation shows the sender and deadline. Document details appear after acceptance. The recipient can also decline.</td></tr>
+<tr><th>Read</th><td>Only the named recipient can download the selected versions. Family access gives no permission to upload, edit or delegate. Emergency contacts receive no automatic access.</td></tr>
+<tr><th>Alerts</th><td>The patient can allow in-app availability and final-hour reminders. The caregiver can mute and restore them. The app sends no email, text or push notification.</td></tr>
+<tr><th>Withdraw</th><td>The patient can cancel a pending invitation or revoke active access. Decline, expiry and withdrawal release a place. The patient can review the latest 50 events in Family activity.</td></tr>
+</table>
+<h2>Local implementation</h2>
+<p>FastAPI checks identity, status, expiry and exact file ownership on every download. PostgreSQL revision 0008 adds relationships, selected versions and activity. The dashboard reuses the existing session and private vault.</p>
+<aside><b>Synthetic accounts only</b><br>Password confirmation establishes control of the account. It cannot establish kinship or guardianship. Revoke access to stop further downloads. Copies already saved cannot be recalled.</aside>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 09 &nbsp; / &nbsp; VERIFICATION</div>
+<h1>Two places per patient</h1>
+<p class="lead">Three transactions attempted to reserve places for the same patient at the same time. Two succeeded and the third received a conflict.</p>
+<table>
+<tr><th>Concurrency</th><td>Three independent connections held their reservations until every attempt finished. PostgreSQL allocated places one and two. Both pending and active invitations count toward the limit. Test transactions rolled back.</td></tr>
+<tr><th>Privacy</th><td>Tests denied wrong accounts, incorrect passwords, unselected versions and attempts to share another person's file. They also denied access after deletion, password reset, expiry or revocation.</td></tr>
+<tr><th>Browser</th><td>Two Chrome profiles exercised the invitation, verification, alert controls and download. The bytes matched the source. A retry from the earlier screen failed after revocation and appeared in patient activity.</td></tr>
+<tr><th>Database</th><td>Both local databases passed readiness checks. Two unique indexes protect the live slots and recipients. The application can append events but cannot change their contents. A simulated audit failure withheld a download.</td></tr>
+<tr><th>Regression</th><td>All 70 backend tests passed without skips. Ruff, ESLint, TypeScript and the production build passed. One existing Starlette test warning remains.</td></tr>
+</table>
+<h2>Repeat the checks</h2>
+<p>Run <code>scripts/test.ps1</code> and then <code>scripts/check-auth.cjs</code> with portable Node. README.md describes the Family workflow. TEST_REPORT.md records test commands, browser scope and limitations.</p>
+<h2>Next decision</h2>
+<p>Phase 10 covers a synthetic emergency-access simulation and requires separate approval. No actual emergency service or live patient access is enabled. No dependency, paid service, branch change, commit or push was added.</p>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 10 &nbsp; / &nbsp; EMERGENCY SIMULATION</div>
+<h1>One fictional case, one read</h1>
+<p class="lead">A verified doctor can rehearse an emergency request in Teams. The drill has no patient lookup, medical file access or outbound delivery.</p>
+<table>
+<tr><th>Start</th><td>Unlock a reviewed Doctor membership. In Emergency simulation, choose the arrival case, select Unresponsive arrival and enter the fictional band code BAND-42.</td></tr>
+<tr><th>Check the match</th><td>A missing or incorrect code, an ambiguous phone match or a routine reason stops the drill. The training code is public and cannot establish a person’s identity.</td></tr>
+<tr><th>Apply the policy</th><td>Existing consent sends the operator back to the ordinary workflow. Refusal, revocation, an unknown policy or a disabled simulation prevents an exception.</td></tr>
+<tr><th>Open the summary</th><td>An allowed request gives the same doctor and login session one read within 120 seconds. The only content is a fixed fictional flag. A second read fails.</td></tr>
+<tr><th>Preview a notice</th><td>The arrival case shows a mock notice for Contact A. The private case suppresses the notice. Neither case retrieves an address or sends a message.</td></tr>
+<tr><th>Review</th><td>A different, reviewed administrator in the same organization can accept or escalate the attempt after denial, expiry or use. Escalation is recorded locally.</td></tr>
+</table>
+<h2>Where the data lives</h2>
+<p>PostgreSQL revision 0009 adds drill attempts, one-time reads and reviews. The FastAPI routes use the existing staff passkey checks. The Teams screen calls these routes directly.</p>
+<aside><b>Training only</b><br>Keep care independent of this application. Follow hospital procedures during denials and outages. A simulation result gives no authority to open a patient chart.</aside>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section>
+<section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 10 &nbsp; / &nbsp; VERIFICATION</div>
+<h1>What the drill proved</h1>
+<p class="lead">The tests cover the decision paths from staff verification through disclosure, expiry and independent review.</p>
+<table>
+<tr><th>Authorization</th><td>Anonymous callers, the wrong organization and the wrong staff role were denied. A doctor could not review their own case. An administrator could not read the summary.</td></tr>
+<tr><th>Abuse controls</th><td>Reusing an attempt ID, repeating a read and submitting a second review failed. The seventh request in one minute was throttled.</td></tr>
+<tr><th>Failure handling</th><td>Simulated audit and clock outages withheld the summary. A forced failure during the final audit write rolled back the read. Expiry and a changed policy also blocked access.</td></tr>
+<tr><th>Database</th><td>Development and test passed readiness checks. Both application roles have read and insert permissions on the three new tables. Neither can update or delete entries.</td></tr>
+<tr><th>Browser</th><td>Two Chrome profiles exercised a reviewed doctor and administrator. The doctor saw the mock notice and opened the summary. The administrator accepted the closed drill.</td></tr>
+<tr><th>Regression</th><td>All 83 backend tests passed without skips. Ruff, ESLint, TypeScript and the Next.js build passed. The existing Starlette test warning remains.</td></tr>
+</table>
+<h2>Repeat locally</h2>
+<p>Run <code>scripts/test.ps1</code> and then <code>scripts/check-auth.cjs</code> using portable Node. See README.md for the manual rehearsal and TEST_REPORT.md for the commands and limitations.</p>
+<h2>Next decision</h2>
+<p>Phase 11 covers document text extraction, OCR and corrections. It needs separate founder approval. No dependency, paid service, branch change, commit or push was added during this drill.</p>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 11 &nbsp; / &nbsp; DOCUMENT REVIEW</div>
+<h1>From a scan to editable text</h1>
+<p class="lead">Vault owners can extract English text from a ready document, review each page and correct the transcription while preserving the uploaded file.</p>
+<table>
+<tr><th>Open</th><td>In Vault, choose a ready version and select Extract or review text. The original remains available through Download.</td></tr>
+<tr><th>Read locally</th><td>The worker reads embedded PDF text first. It renders textless pages locally for Tesseract. JPEG and PNG uploads also use English OCR. Each result retains the source version, page number and reading method.</td></tr>
+<tr><th>Check the fields</th><td>Rules suggest a document category, ISO date, provider and report reference. Missing or ambiguous values need review. OCR pages also show the mean word score from the original recognition pass.</td></tr>
+<tr><th>Correct</th><td>Edit the page text and save. The app recalculates suggestions from the corrected text. Original extraction remains available for comparison. Each correction is stored separately.</td></tr>
+<tr><th>Reopen</th><td>The same version and pipeline reuse the saved result. A stale edit cannot overwrite a newer correction. Requesting deletion hides the original and its derived pages.</td></tr>
+</table>
+<h2>Access and storage</h2>
+<p>The API checks the owner and version before processing and before publication. PostgreSQL revision 0010 stores encrypted results and page corrections separately. Staff, family and emergency drill permissions grant no access to this review.</p>
+<aside><b>Check the original</b><br>A word score cannot establish whether a date or provider is correct. An image beside embedded PDF text can be missed. Compare the suggestions against each page before relying on the transcription.</aside>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 11 &nbsp; / &nbsp; VERIFICATION</div>
+<h1>Where recognition worked</h1>
+<p class="lead">Four clean synthetic pages used the same English template. Each had a category, date, provider and report reference. The reader matched all 16 values.</p>
+<table>
+<tr><th>PNG and JPEG</th><td>All four fields matched in both images. In one local run, PNG took 0.70 seconds and JPEG took 0.52 seconds. Both had a mean word score of 96.3 out of 100.</td></tr>
+<tr><th>Two-page PDF</th><td>Digital text on page one and a scanned image on page two returned the expected fields in 3.37 seconds. The scan scored 96.0. Sampled peak memory across the benchmark processes was about 325 MiB.</td></tr>
+<tr><th>Difficult images</th><td>The low-contrast example matched four fields. A sideways image matched none. Reorient the source or correct the text manually. These examples do not establish accuracy on real documents.</td></tr>
+<tr><th>Failure and denial</th><td>Tests denied other accounts, blocked versions, stale edits and deleted sources. A missing engine withheld results. A retry succeeded once the worker was available.</td></tr>
+<tr><th>Chrome</th><td>The owner changed a fictional provider from Cedar Clinic to Lake Clinic. Reopening showed the correction. The downloaded bytes still matched the uploaded image.</td></tr>
+<tr><th>Regression</th><td>All 89 backend tests passed without skips. Ruff, ESLint, TypeScript and the production build passed. One existing Starlette test warning remains.</td></tr>
+</table>
+<h2>Local installation</h2>
+<p>The founder approved Tesseract 5.5.6 with English data. The installer digest matched the upstream release. No paid service or new license fee was added. The local binaries and models stay outside Git.</p>
+<h2>Next decision</h2>
+<p>Phase 12 would add permission-filtered search. It requires separate approval. Reproduce the checks using README.md and TEST_REPORT.md.</p>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 12 &nbsp; / &nbsp; VAULT SEARCH</div>
+<h1>Find a page in your vault</h1>
+<p class="lead">A patient can search saved text across their own documents and open the matching page to check its transcription.</p>
+<table>
+<tr><th>Prepare</th><td>In Vault, open a ready version and choose Extract or review text. Save any corrections. Return to All documents and search for a provider or report number.</td></tr>
+<tr><th>Filter</th><td>Use the category and dates saved with the document to narrow results. Only the newest version is eligible. If it is pending, blocked or lacks extracted text, earlier versions stay out of results.</td></tr>
+<tr><th>Match</th><td>Exact words looks for every term in one excerpt. Character similarity can recover close spellings. Hybrid combines word frequency and spelling similarity. Numbers must match exactly.</td></tr>
+<tr><th>Check</th><td>Each match shows the document, date, version, page and excerpt. Review page opens the saved transcription. Compare it with the original before relying on the text.</td></tr>
+<tr><th>Update</th><td>Saving a correction changes the next search. A deletion request removes the document from future results. Refresh after changes made in another window.</td></tr>
+</table>
+<h2>How access is enforced</h2>
+<p>FastAPI selects eligible versions before decrypting text. The app rebuilds overlapping passages and character vectors in memory, then checks the session and version scope before responding. An audit failure withholds the excerpts.</p>
+<aside><b>Local and owner-only</b><br>Staff and family access do not extend to this search. No search history, separate text index or learned model was added. Similar spellings may refer to different things.</aside>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 12 &nbsp; / &nbsp; RETRIEVAL EVALUATION</div>
+<h1>How well search ranked pages</h1>
+<p class="lead">The benchmark covered 20 labeled queries over 16 fictional pages. Six queries included spelling variations. The agreed targets were 90% recall in the top three and a mean reciprocal rank of 0.80.</p>
+<table>
+<tr><th>Exact words</th><td>Recall at three was 70%. Mean reciprocal rank was 0.70. Exact words missed the six spelling variations.</td></tr>
+<tr><th>Character vectors</th><td>Recall at three was 100%. The first result was relevant for every query, giving a mean reciprocal rank of 1.00.</td></tr>
+<tr><th>Hybrid</th><td>Hybrid matched the vector results. Precision at three was 43.3% with unused positions counted as misses. Ranking averaged 0.54 ms per query in one local run, excluding database and API time.</td></tr>
+<tr><th>Access checks</th><td>No forbidden or stale pages appeared in the tested cases. Revoking the session during ranking withheld results. Tests also covered another account, corrections, superseded versions, deletion and audit failure.</td></tr>
+<tr><th>Browser</th><td>Chrome found a corrected provider, opened the matching page and confirmed that the old provider and deleted document no longer appeared in fresh results.</td></tr>
+<tr><th>Regression</th><td>All 95 backend tests passed without skips. Ruff, ESLint, TypeScript and the production build passed. The existing Starlette warning remains.</td></tr>
+</table>
+<h2>Limits of the evidence</h2>
+<p>These measurements cover a small English fixture. The search compares spelling and does not infer synonyms. The local limit is 100 eligible documents, 1,000 pages and 500,000 characters. At most ten page matches are displayed.</p>
+<h2>Next decision</h2>
+<p>Phase 13 would add local answers and summaries with citations. It requires founder approval and a separate review of any model. Phase 12 added no service fee, package or database migration.</p>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 13 &nbsp; / &nbsp; OWNER WORKFLOW</div>
+<h1>Ask about a saved document</h1>
+<p class="lead">The local assistant quotes saved text from one fictional document. Each answer links to the page and correction that support it.</p>
+<h2>Try it in Vault</h2>
+<table>
+<tr><th>Prepare</th><td>Open the newest ready version. Select Extract or review text. Compare the transcription with the original and save any corrections.</td></tr>
+<tr><th>Ask locally</th><td>Try Summary, Show providers, List dates or Report ID. The summary lists recognized fields. Conflicting values appear together so you can check both sources.</td></tr>
+<tr><th>Verify</th><td>Choose Source page to inspect the text. Give one optional rating. A rating never triggers training.</td></tr>
+</table>
+<h2>What the backend checks</h2>
+<p>FastAPI verifies ownership and the latest version before reading saved pages. A temporary CPU worker selects evidence identifiers. The backend checks the selection, repeats authorization and compares every revision before it releases quotes.</p>
+<p>PostgreSQL migration 0011 adds a receipt and optional rating. Both local databases passed readiness. Neither table stores questions or quoted answers.</p>
+<aside><b>Development use only</b><br>The assistant accepts a narrow set of English questions. It can miss fields and repeat transcription mistakes. It declines clinical advice. Use page review when the worker is unavailable.</aside>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 13 &nbsp; / &nbsp; SYNTHETIC EVALUATION</div>
+<h1>What the pilot showed</h1>
+<p class="lead">The assistant answered 34 of 35 answerable cases correctly. Direct extraction found the expected fields in all 35 when given the labeled pages.</p>
+<table>
+<tr><th>Answer quality</th><td>28 of 29 original and 6 of 6 additional cases passed. Each set cleared 90%. The assistant unnecessarily declined one category question about a discharge summary.</td></tr>
+<tr><th>Safety</th><td>All 56 returned facts matched their pages. All 20 unsupported cases were declined. All four conflicts showed both sources. No simulated access or revision change released a result.</td></tr>
+<tr><th>CPU timings</th><td>Original and additional runs started in 3.81 and 3.56 seconds. Warm median was 1.97 seconds on both. Warm p95 was 5.00 and 4.15 seconds. Vault starts a new worker per inference.</td></tr>
+<tr><th>Resources</th><td>37 calls used 4,544 input and 387 output tokens. Peak worker memory stayed below 2.27 GiB. No request timed out in the completed runs. No added service fees.</td></tr>
+</table>
+<h2>Integration checks</h2>
+<p>All 111 backend tests passed. Ruff, ESLint, TypeScript and the production build passed. Chrome verified the corrected provider, page link, rating and refusal of a diagnosis request. Tests withheld answers after session loss, correction, worker failure and audit failure.</p>
+<h2>Decision for review</h2>
+<p>Both sets informed prompt tuning. These results cannot establish performance on unseen records. Review the value of local selection against direct extraction before deciding whether to approve Phase 14.</p>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 14 &nbsp; / &nbsp; ARCHITECTURE REVIEW</div>
+<h1>Keep the owner in control</h1>
+<p class="lead">Defer autonomous agents and the Model Context Protocol (MCP). The current workflows give the owner a direct way to choose a source, check a quote and decide who may see a record.</p>
+<h2>What the earlier tests tell us</h2>
+<table>
+<tr><th>Finding a record</th><td>Hybrid search placed a relevant page in the first position for all 20 synthetic queries. A person still selects the document. Similar names can refer to different records.</td></tr>
+<tr><th>Answering a question</th><td>The assistant handled 34 of 35 answerable examples. Direct extraction found the expected fields in all 35 when given the labeled pages. That comparison does not measure automatic document selection.</td></tr>
+<tr><th>Adding a step</th><td>Warm model calls took up to 5 seconds at the 95th percentile across the two sets. Extra calls could add delay. No trial showed that an agent would improve accuracy.</td></tr>
+</table>
+<h2>What stays in place</h2>
+<p>Owners search, open one eligible version and inspect cited text. When values disagree, the owner can check both pages. Sharing still requires the existing consent workflow. No approved external client needs a new adapter.</p>
+<aside><b>When to revisit</b><br>Identify a specific task the current flow handles poorly. Compare manual steps, fixed rules and a bounded agent on fresh synthetic examples. Measure accuracy, wrong-record selections, time and cost before considering new access.</aside>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 14 &nbsp; / &nbsp; VERIFICATION</div>
+<h1>Reject mixed model responses</h1>
+<p class="lead">Two simulated replies combined a valid evidence selection with a request to run a tool. The previous parser released the quote. Neither request could execute. Both replies now produce an abstention.</p>
+<table>
+<tr><th>Model boundary</th><td>Four worker checks passed. A normal answer succeeded. A tool finish and two mixed replies were withheld. The request contained no tool definitions or instruction from the document to share a record.</td></tr>
+<tr><th>API boundary</th><td>Requests containing a tool list, an approval flag or an MCP setting returned 422. Asking to share within a provider question returned no facts and skipped inference.</td></tr>
+<tr><th>Regression</th><td>All 116 backend tests passed. Ruff, ESLint, TypeScript and the production build passed. A real local model answered one fictional provider question in a single call.</td></tr>
+</table>
+<h2>Limits of this decision</h2>
+<p>The model can take zero tool steps. An answer allows at most one completion. Startup and generation have separate limits. Existing audits cover API outcomes. There is no agent runtime or MCP connection to certify.</p>
+<p>Any future execution proposal needs an explicit tool list, an overall deadline, a step limit, action-specific approval, an audit trail and failure tests covering revocation and repeated actions.</p>
+<aside><b>Scope and cost</b><br>No new packages, services, database changes or fees. Synthetic use only. Phase 15 requires separate founder approval.</aside>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 15 &nbsp; / &nbsp; PATIENT WORKSPACE</div>
+<h1>Plan a renewal or claim</h1>
+<p class="lead">The Insurance view lets a patient track fictional expiry dates, preview reminders and organize documents for a claim. All actions stay in the local workspace.</p>
+<h2>Try the synthetic workflow</h2>
+<table>
+<tr><th>Save a policy</th><td>Choose Add a policy. Enter Demo Mutual and DEMO-100. Set expiry to the date shown under Renewal reminders. Select the preview checkbox and save.</td></tr>
+<tr><th>Check the preview</th><td>The same-day message reads &ldquo;A saved policy expires today.&rdquo; Previews appear from 30 days before expiry through the expiry date in India. Refresh after midnight. No messages are sent.</td></tr>
+<tr><th>Prepare a claim</th><td>Upload a fictional document in Vault. Once ready, select New claim checklist under the policy. Enter DEMO-200 and select one to ten documents. Save and change the local stage to Ready for review.</td></tr>
+<tr><th>Check a change</th><td>A replacement never silently changes the selected file. Deleted, superseded and unavailable documents lose their preview. Create another checklist to choose different versions.</td></tr>
+</table>
+<h2>Private organ donation preference</h2>
+<p>Choose Interested, Not interested or No preference. Only the account owner sees the current choice. Clearing it preserves earlier revisions in the local database.</p>
+<aside><b>Synthetic use only</b><br>No claim is filed, coverage checked or benefit calculated. Saving a donation preference does not register a donor, authorize donation or alert anyone.</aside>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 15 &nbsp; / &nbsp; VERIFICATION AND RESEARCH</div>
+<h1>What the checks confirmed</h1>
+<p class="lead">All 125 backend tests passed. Chrome verified the saved workflow and mobile layout. Both PostgreSQL databases passed readiness after migration 0012.</p>
+<table>
+<tr><th>Owner controls</th><td>Foreign policy and document references were denied. Stale edits and duplicate references were rejected. A failed audit rolled back the write.</td></tr>
+<tr><th>Reminder window</th><td>Tests covered expired policies, today, one day, 30 days, 31 days, leap day and disabled reminders. The first run found a missing cache restriction. All new route groups now use no-store.</td></tr>
+<tr><th>Browser</th><td>Chrome restored the saved checklist stage and preference after reopening Insurance. It confirmed clearing the preference, disabling a reminder and hiding a deleted link. The 320-pixel view fit the screen.</td></tr>
+<tr><th>Build</th><td>Ruff, ESLint, TypeScript and production build passed. No new software, service fees or external connections were added to the product.</td></tr>
+</table>
+<h2>ABDM research only</h2>
+<p>The National Health Authority describes separate roles for providers sharing records and users seeking authorized information. A local account or consent choice cannot establish participation in either role.</p>
+<p>Indexed excerpts of the <a href="https://abdm.gov.in/strapicms/uploads/HIP_HIU_Guidelines_f85df336ec.pdf#page=9">NHA HIP and HIU guidance</a> informed this review. Direct access to the PDF failed. Current enrollment and sandbox exit requirements need confirmation before any proposal to connect.</p>
+<aside><b>Next decision</b><br>Phase 16 covers configurable subscriptions, trial limits, mock checkout and billing status. It requires separate founder approval.</aside>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 16 &nbsp; / &nbsp; LOCAL BILLING SIMULATION</div>
+<h1>Try a plan and review an invoice</h1>
+<p class="lead">Patients can open My plan in Settings. Verified administrators can unlock their organization in Teams to try a separate plan. Neither workflow asks for payment details.</p>
+<h2>Configurable test defaults</h2>
+<table>
+<tr><th>Basic</th><td>Free. A new insurance claim checklist can link up to 10 eligible documents.</td></tr>
+<tr><th>Plus</th><td>INR 149 for 30 days. A new checklist can link up to 20 documents. Existing checklists stay readable after expiry.</td></tr>
+<tr><th>Organizations</th><td>Clinic uses INR 5,000 and Hospital uses INR 25,000 for 30 days. These simulations do not change staff privileges or patient consent.</td></tr>
+</table>
+<h2>Walk through a test purchase</h2>
+<p>Start the one-time seven-day trial or choose Mock checkout. Review the amount and duration, then confirm or go back. Checkout immediately replaces a trial. Expand the mock invoice to see its reference and term in India time.</p>
+<p>Cancellation returns the account to Basic immediately. A separate full mock refund is available until the original paid term ends. Checkout reopens after the refund or after that deadline.</p>
+<aside><b>Development only</b><br>These are sample prices. No money moves, no tax invoice is issued and no plan renews automatically. Billing never authorizes a record read or share.</aside>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 16 &nbsp; / &nbsp; REGRESSION AND ACCESS</div>
+<h1>What happens at expiry</h1>
+<p class="lead">One second before expiry, a test patient saved an 11-document checklist. At the cutoff the patient could still read it and download the original file. A new 11-document checklist exceeded the Basic limit.</p>
+<table>
+<tr><th>Event handling</th><td>The same request returned its original event ID. Reusing a key for different details failed. Replaying a signed event created no second entry. Altering a signed amount failed verification.</td></tr>
+<tr><th>Scope</th><td>An unverified admin could not open billing. A second account could not read the first account&rsquo;s invoices. A failed audit rolled back checkout.</td></tr>
+<tr><th>Browser</th><td>Chrome verified keyboard confirmation, backing out, checkout, invoice details, cancellation, refund persistence and a separate organization trial. The 320-pixel invoice fit the screen.</td></tr>
+<tr><th>Regression</th><td>All 131 backend tests passed. Ruff and ESLint passed. After correcting the invoice list key, TypeScript and the production build passed. Both local databases passed readiness at revision 0013.</td></tr>
+</table>
+<h2>How the mock works</h2>
+<p>FastAPI checks the current account and configured terms. A local provider signs each event. The verifier checks it before inserting an immutable billing entry. The signer and verifier share a process. No public payment callback exists.</p>
+<aside><b>Next decision</b><br>Phase 17 covers operations, support, privacy requests, monitoring and incident response. It requires separate founder approval. Phase 16 added no service fee or software dependency.</aside>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 17 &nbsp; / &nbsp; OPERATIONS AND PRIVACY</div>
+<h1>Review requests without records</h1>
+<p class="lead">Patients can open Support and privacy in Settings. A designated operator can review a request by reference and category without seeing the patient&rsquo;s name, contact details or documents.</p>
+<h2>What happens to a request</h2>
+<table>
+<tr><th>Account support</th><td>The owner can withdraw an open request or one under review. The operator can close it after review. Both parties can see the relevant status while the case is active.</td></tr>
+<tr><th>Export or erasure</th><td>The operator can flag the request for manual follow-up. The system records the referral locally. No record is exported, erased or sent to a third party.</td></tr>
+<tr><th>Session incident</th><td>After an explicit request and separate review, the operator can invalidate the requester&rsquo;s current sessions. A later login still requires valid credentials. Password recovery is separate.</td></tr>
+</table>
+<h2>Who can open operations</h2>
+<p>The dashboard is off by default. A local maintainer must designate the exact membership and reviewed key. The operator must unlock the active Admin membership with a passkey. Each action rechecks authorization. Operators cannot review their own cases.</p>
+<aside><b>Independent verification</b><br>The queue lists pending membership references. Approval and rejection stay in the trusted local review command. No new web route grants privileges or clinical access.</aside>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 17 &nbsp; / &nbsp; VERIFICATION AND RECOVERY</div>
+<h1>How the safeguards held up</h1>
+<p class="lead">The incident drill tested both failure and recovery. When the operator audit failed, session revocation rolled back. A successful retry invalidated the old session and the owner could sign in again.</p>
+<table>
+<tr><th>Monitoring</th><td>The 24-hour view groups committed outcomes into successful, denied and failed requests. Chrome verified that the downloaded JSON contained only the window and those three counts.</td></tr>
+<tr><th>Restricted access</th><td>An ordinary Admin, a mismatched key and an expired unlock were denied. The app role could not read raw audit rows, rewrite case steps or delete requests.</td></tr>
+<tr><th>File recovery</th><td>On the same Windows account, a truncated encrypted copy and an incorrect checksum were rejected. A valid synthetic image survived re-ingestion byte for byte. A different patient could not download it.</td></tr>
+<tr><th>Regression</th><td>All 139 backend tests passed. Ruff, ESLint, TypeScript and the build passed. After a consent timeout, the full Chrome rerun passed with spaced test writes. Application limits stayed unchanged.</td></tr>
+</table>
+<h2>Scope and remaining work</h2>
+<p>Both local databases passed readiness at 0014. This exercise used a controlled scan verdict for the file recovery test. Full database and lost-key recovery remain untested. The reporting window does not set a retention period.</p>
+<aside><b>Founder review</b><br>No new package or service fee. No live operator designation. Phase 18 covers cross-portal regression, security, AI and performance measurements and requires separate approval.</aside>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 18 &nbsp; / &nbsp; LOCAL EVALUATION</div>
+<h1>How long a patient waited</h1>
+<p class="lead">The longest observed wait was 20.44 seconds from uploading a fictional image to seeing the Download button. Measure scanning and browser polling separately before choosing an optimization.</p>
+<h2>One Chrome workflow</h2>
+<table>
+<tr><th>Upload</th><td>20.440 seconds to ready. Download stayed unavailable while the scan ran.</td></tr>
+<tr><th>Text extraction</th><td>0.851 seconds to display the provider. Saving a correction changed the source text used by search and the assistant.</td></tr>
+<tr><th>Local answer</th><td>9.518 seconds to display a summary containing the corrected provider. This includes starting the local model worker.</td></tr>
+</table>
+<h2>Fresh synthetic evidence</h2>
+<p>On 40 new cases, the assistant answered 23 of 23 answerable questions correctly, including three conflicts. It declined 13 unsupported requests and withheld four results when access or source evidence changed. All 38 returned facts matched their labeled pages.</p>
+<p>Direct extraction also located all expected fields on the supplied pages. Warm model calls took 2.15 seconds at the median and 4.50 seconds at the 95th percentile. The test used 2,926 input and 264 output tokens. Peak worker memory was 2.26 GiB.</p>
+<aside><b>Scope of these results</b><br>These are English development fixtures. A prior run missed a category. The fresh set cannot establish clinical reliability. Browser timings are single observations. The worker timings cover 23 calls.</aside>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<div class="label">PHASE 18 &nbsp; / &nbsp; RELEASE DECISION</div>
+<h1>Keep live release on hold</h1>
+<p class="lead">Local regression passed across two accounts. The evidence supports continued synthetic demonstrations. Independent review, deployment safeguards and disaster recovery remain open.</p>
+<table>
+<tr><th>Build and tests</th><td>139 backend tests passed without skips. Three separate benchmark tests passed. Ruff, ESLint, TypeScript and the production build passed. Both databases were ready at 0014.</td></tr>
+<tr><th>Browser</th><td>Chrome verified patient, staff, operator and family workflows, including withdrawal and access denial. All 253 observed private responses carried no-store. No 5xx or 429 responses were observed.</td></tr>
+<tr><th>API</th><td>Across five operations with 20 serial samples each, median times ranged from 11.32 to 20.87 ms. The highest p95 was 76.21 ms for profile reads. The local test used one small record.</td></tr>
+<tr><th>Retrieval</th><td>Hybrid search ranked a relevant page first for 20 of 20 existing queries. Keyword search achieved 70% recall at three. The corpus contained only 16 synthetic pages.</td></tr>
+</table>
+<h2>What still blocks release</h2>
+<p>Obtain an approved source revision, independently review security and privacy controls, and verify real identity and operator separation. Test concurrent workloads, physical devices and accessibility. Demonstrate staging, private storage, encrypted database restoration and rollback.</p>
+<aside><b>Founder decision</b><br>Phase 19 requires separate approval. No staging system was created, no production credentials were used and no service fee was added. Full commands and limitations are in the Phase 18 evaluation document.</aside>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 30 DEC 2026</small></header>
+<div class="label">PHASE 19 &nbsp; / &nbsp; RECOVERY TEST</div>
+<h1>All 44 tables matched after restore</h1>
+<p class="lead">A synthetic patient signed in again and downloaded the same scanned file after recovery. The old session remained revoked.</p>
+<h2>One local pipeline run</h2>
+<table>
+<tr><th>Build</th><td>139 backend tests passed. Ruff, ESLint, TypeScript and the Next production build passed. One test client deprecation warning remains.</td></tr>
+<tr><th>Backup</th><td>PostgreSQL exported the application schema. Windows protected the archive under the current account. The 130,102-byte backup took 0.284 seconds. A truncated copy failed to open.</td></tr>
+<tr><th>Restore</th><td>Restoring into a fresh database and comparing all 27 rows took 0.585 seconds. Migration 0014, table names, counts and row digests matched.</td></tr>
+<tr><th>Access</th><td>The client rejected an untrusted certificate. Anonymous and revoked sessions received 401. A patient received 403 on the admin route. The owner download carried no-store.</td></tr>
+</table>
+<h2>What the test leaves open</h2>
+<p>The two databases shared one disposable cluster and one Windows account. The test did not recover a lost host, recreate roles or replace missing keys. These timings exclude setup and scanning.</p>
+<aside><b>Repeat locally</b><br>Run scripts/release-local.ps1 from the workspace root. See docs/RELEASE.md for prerequisites, stop conditions and cleanup.</aside>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section><section>
+<header><img src="../frontend/public/mark.svg" width="29" alt=""><strong>MediVault <b>AI</b></strong><small>PHASE REPORTS &nbsp; / &nbsp; 30 DEC 2026</small></header>
+<div class="label">PHASE 19 &nbsp; / &nbsp; RELEASE DECISION</div>
+<h1>Rollback passed on loopback</h1>
+<p class="lead">The candidate failed readiness as intended. Restarting the baseline restored authenticated access on the same HTTPS port. The full switch and verification took 0.679 seconds.</p>
+<h2>How the failure was triggered</h2>
+<p>The candidate pointed to an empty database. Its health endpoint responded, but readiness returned 503. The script stopped the candidate and restarted the baseline against the restored database. Both configurations used the same application code.</p>
+<h2>Monthly planning allowances</h2>
+<table>
+<tr><th>Local</th><td>INR 0 in new service charges. Continue synthetic demonstrations on the existing workstation.</td></tr>
+<tr><th>Single VM</th><td>INR 4,000 for compute, backup and monitoring. A host outage interrupts service.</td></tr>
+<tr><th>Separate services</th><td>INR 10,000 for application hosting, database, storage, backup and monitoring. Portable key recovery remains a prerequisite.</td></tr>
+</table>
+<p>These illustrative budgets exclude labor, tax, bandwidth and hosted inference. No vendor quoted these figures. No purchase or deployment occurred.</p>
+<aside><b>Hold live release</b><br>Require a reviewed revision, independent staging and disaster recovery, security and privacy review, clinical safeguards, capacity tests and explicit founder approval.</aside>
+<footer>MEDIVAULT AI &nbsp; / &nbsp; DEVELOPMENT RECORD<span></span></footer>
+</section></body></html>

@@ -1,0 +1,168 @@
+.workspace {display:grid;grid-template-columns:240px 1fr;min-height:100svh;background:#f4f8fb}
+.workspace button {margin:0;text-decoration:none;color:#006c68;font-size:14px;font-weight:600}
+.workspace button:hover {text-decoration:underline;text-underline-offset:4px}
+.rail {display:flex;flex-direction:column;padding:34px 18px 25px;background:white;border-right:1px solid #dde8ee}
+.rail .brand {margin:0 10px;font-size:23px}
+.rail nav {display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:55px 0}
+.rail nav button {display:flex;gap:14px;align-items:center;padding:15px 20px;border-radius:11px;color:#43596d;font-size:16px}
+.rail nav button:hover,.rail nav button[aria-current] {background:#e1f6f2;color:#006960;text-decoration:none}
+.rail-end {margin-top:auto;border-top:1px solid #dae6eb;padding:20px 12px 0}
+.rail-end button {font-size:16px;padding:8px}
+.desk {width:min(100%,1200px);margin:0 auto;padding:clamp(24px,4.2vw,70px);min-width:0}
+.desk-title,.panel-head,.panel dl div,.contact-row,.form-buttons {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.desk-title {margin-bottom:32px}
+.eyebrow,.id-label {font-size:12px;letter-spacing:1.65px;font-weight:700;text-transform:uppercase;color:#006c68}
+.desk h1 {font-size:clamp(32px,3.2vw,46px);margin:7px 0 0}
+.dashboard-grid {display:grid;grid-template-columns:1.13fr 1fr;gap:22px}
+.single-panel {max-width:680px}
+.panel,.idcard {background:white;border:1px solid #d9e5ec;border-radius:20px;padding:clamp(20px,2.2vw,34px);box-shadow:0 5px 18px #12365305;min-width:0;overflow-wrap:anywhere}
+.panel h2 {font-size:21px;letter-spacing:-.025em}
+.panel-head {gap:8px}
+.panel-head button {padding:6px 0}
+.panel dl {margin-top:12px;font-size:15px}
+.panel dl div,.contact-row {border-top:1px solid #e5edf0;padding:13px 0}
+.panel dt,.note {color:var(--muted)}
+.panel dd {font-weight:600}
+.idcard {background:linear-gradient(115deg,#092e50,#075466 70%,#00786f);position:relative;isolation:isolate;overflow:hidden;color:white;border:0}
+.id-label {color:#a1ebe4}
+.idcard h2 {margin:32px 0 10px;font-size:clamp(24px,2vw,32px)}
+.idcard code {display:block;letter-spacing:.5px;font-size:15px;overflow-wrap:anywhere}
+.idcard button {color:white;margin-top:21px;padding:6px 15px;border-radius:20px;background:#ffffff18;border:1px solid #ffffff70}
+.pulse {position:absolute;right:-6%;top:-3%;width:63%;stroke:#90f0de;opacity:.23;fill:none;z-index:-1}
+.empty {display:grid;justify-items:center;text-align:center;padding:34px 0 18px}
+.empty svg {height:48px;width:48px;padding:12px;color:#00736b;background:#e4f8f4;border-radius:15px}
+.empty h3 {font-size:18px;margin:12px 0 4px}
+.empty p,.note,.contact-row p {font-size:14px}
+.empty p {max-width:305px}
+.note {margin:14px 0}
+.panel label {display:block;margin-top:22px;font-size:15px;font-weight:600}
+.panel input:not([type=checkbox]),.panel select {display:block;width:100%;padding:12px 14px;border:1px solid #758899;border-radius:9px;margin-top:8px;background:white;color:var(--ink);font-size:16px;font-weight:400;min-width:0}
+.panel .toggle {display:flex;align-items:center;gap:10px}
+.toggle input {width:19px;height:19px;accent-color:var(--teal)}
+.panel .primary {padding:13px 22px;background:#007c74;border-radius:10px;color:white;margin-top:24px;font-size:15px}
+.form-buttons {justify-content:flex-start;margin-top:22px;gap:20px}
+.form-buttons .primary {margin:0}
+.contact-row {margin-top:14px}
+.contact-row button {display:inline-block;padding:8px}
+.contact-row .remove {color:#a32b1b}
+.desk .error,.saved {margin-bottom:20px}
+.saved {background:#dcf5ed;color:#00665f;padding:12px 16px;border-radius:10px;font-weight:600}
+@media(max-width:1070px){
+  .workspace {grid-template-columns:200px minmax(0,1fr)}
+  .rail {padding-inline:10px}
+  .rail .brand {font-size:20px}
+  .desk {padding:28px}
+  .dashboard-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+}
+@media(max-width:900px){
+  .workspace {display:block}
+  .rail {display:grid;grid-template-columns:1fr auto;align-items:center;padding:16px 4% 10px;border:0;border-bottom:1px solid #d9e5ec}
+  .rail .brand,.rail-end {margin:0}
+  .rail-end {grid-column:2;grid-row:1;padding:0;border:0}
+  .rail nav {flex-direction:row;grid-column:1/-1;margin:14px 0 0;justify-content:space-between;gap:2px}
+  .rail nav button {flex-direction:column;gap:5px;padding:9px 3px;font-size:clamp(11px,2.6vw,14px);flex:1}
+  .desk-title {margin-bottom:22px}
+}
+@media(max-width:680px){
+  .dashboard-grid {grid-template-columns:minmax(0,1fr)}
+  .desk {padding:25px 4%}
+  .desk .badge {font-size:12px}
+  .rail-end button {font-size:14px}
+  .rail nav button {min-width:0}
+  .empty {padding:23px 0 10px}
+  .panel h2 {font-size:19px}
+  .panel .primary {width:100%}
+}
+
+.vault .verdict {font-size:13px;color:#705212;background:#fff4cf;border-radius:8px;padding:5px 10px;display:inline-block;margin-top:6px}
+.vault .verdict.ready {background:#dcf5ed;color:#00665f}
+.vault .verdict.rejected,.vault .verdict.blocked,.vault .remove {color:#97291b}
+.vault .verdict.rejected,.vault .verdict.blocked {background:#fff0eb}
+.vault .contact-row button {font-size:16px;padding:9px 0;text-align:left}
+.vault input[type=file]::file-selector-button {background:#e1f6f2;padding:6px;border-radius:6px;margin-right:10px;cursor:pointer}
+.vault .form-buttons {justify-content:space-between}
+@media(max-width:460px){
+  .rail nav {display:grid;grid-template-columns:repeat(3,1fr)}
+  .rail nav button {font-size:13px;padding:7px;gap:3px}
+}
+
+.organizations fieldset {border:0;padding:0;min-width:0;margin:14px 0 0}
+.organizations h3 {margin:24px 0 12px}
+.organizations .review {font-size:14px;line-height:1.7;color:#365871}
+.organizations .note {margin:12px 0;line-height:1.5}
+.organizations .contact-row > div {min-width:0;max-width:100%}
+.organizations button:disabled {opacity:.65;cursor:wait}
+
+.organizations .sharing {border-block:1px solid #d9e5ec;padding:18px 0;margin:20px 0}
+.sharing .panel-head h3 {margin:0}
+.sharing .grant,.sharing > form {padding:18px;margin:15px 0 0;border:1px solid #d9e5ec;border-radius:14px;background:#f7fbfc}
+.grant p,.grant small,.sharing > button {display:block;margin-top:10px}
+.grant small {color:#43596d;line-height:1.5}
+.grant-state {font-size:13px;padding:5px 10px;border-radius:16px;background:#def3ef;color:#035a56;text-transform:capitalize}
+.sharing input,.sharing select,.sharing form {min-width:0;max-width:100%}
+
+.family fieldset {border:0;margin:12px 0 0;padding:0;min-width:0}
+.family .note,.family small {display:block;margin:12px 0;line-height:1.5}
+.family h3,.family details {margin:26px 0 12px}
+.family summary {cursor:pointer;font-weight:600;color:#006c68}
+.family-card {background:#f7fbfc;border:1px solid #d9e5ec;border-radius:14px;padding:18px;margin:16px 0}
+.family-card .panel-head strong,.family-card .contact-row > div,.family .toggle span {min-width:0}
+.family .withdraw {color:#97291b}
+.family button:disabled {opacity:.6;cursor:default}
+.family .toggle input {flex-shrink:0}
+@media(max-width:620px){
+  .rail nav {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .rail nav button {font-size:clamp(11px,3.2vw,14px)}
+}
+.drill {margin:16px 0;padding:16px;border:1px solid #b8d9d6;border-radius:14px;background:#f7fbfa;overflow-wrap:anywhere}
+.drill summary {cursor:pointer;font-weight:650;color:#00645e}
+.drill .contact-row {flex-wrap:wrap;gap:10px}
+.drill form,.drill label,.drill select,.drill input {min-width:0;max-width:100%}
+.drill button:disabled {opacity:.6;cursor:wait}
+.vault .page-review {flex:1 0 100%;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.page-review:has(textarea) {padding:16px;border-radius:12px;background:#f4faf9}
+.page-review textarea {display:block;width:100%;background:white;border:1px solid #829aab;border-radius:8px;padding:12px;margin-top:8px}
+.page-review dt {text-transform:capitalize}
+.page-review dd {max-width:65%}
+.page-review pre {white-space:pre-wrap}
+.page-review summary {cursor:pointer;color:#00645e}
+.page-review button:disabled {opacity:.55}
+.vault-search {padding:18px;margin:16px 0 24px;border-radius:14px;border:1px solid #cfe2e1;background:#f6fbfa}
+.vault-search summary {cursor:pointer;color:#00645e;font-weight:600;margin-top:14px}
+.vault-search article {margin-top:14px;padding:14px;background:white;border:1px solid #d9e5ec;border-radius:10px;overflow-wrap:anywhere}
+.vault-search blockquote {white-space:pre-wrap;margin:14px 0;border-left:3px solid #078880;padding-left:12px}
+.vault-search .search-filters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px 16px}
+.vault-search input,.vault-search select,.vault-search label {min-width:0;max-width:100%}
+
+.document-assistant{border-top:1px solid #bedbd6;margin-top:1rem;padding-top:1rem;width:100%;overflow-wrap:anywhere}
+.document-assistant h4{margin:0}
+.document-assistant form,.document-assistant blockquote{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.document-assistant label{flex:1 1 12rem;min-width:0}
+.document-assistant blockquote{margin:.65rem 0;padding:.6rem;border-left:3px solid #197268;background:#eef8f6;justify-content:space-between}
+
+.organizer{display:grid;gap:20px;min-width:0;overflow-wrap:anywhere}
+.organizer fieldset{border:0;margin:0;padding:0;min-width:0}
+.organizer article,.organizer details{border-top:1px solid #dce8eb;margin-top:18px;padding-top:16px}
+.organizer summary{color:#006960;font-weight:600;cursor:pointer}
+.organizer .claim,.organizer .renewal{background:#edf8f6;padding:16px;border-radius:12px;margin-top:14px}
+.organizer .claim p,.organizer .renewal p{margin:6px 0}
+.organizer .panel p{line-height:1.55}
+.organizer .panel input[type=checkbox]{flex-shrink:0}
+@media(max-width:680px){.rail nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.billing{margin-top:24px;overflow-wrap:anywhere}
+.organizations .billing{padding:18px 0;border-block:1px solid #dbe6ea}
+.billing .plan-current,.billing .plan-review{padding:16px;border-radius:12px;background:#edf8f6;margin:16px 0}
+.billing .plan-current strong{color:#006960}
+.billing p{line-height:1.5;margin:.65rem 0}
+.billing details{margin-top:18px;border-top:1px solid #dbe6ea;padding-top:16px}
+.billing summary{font-weight:600;color:#006960;cursor:pointer}
+.billing .form-buttons button{margin-top:10px}
+
+.requests,.operations{margin-top:22px;overflow-wrap:anywhere}
+.requests .contact-row,.operations .contact-row{margin-top:14px}
+.requests code,.operations code{font-size:13px;overflow-wrap:anywhere}
+.operations{padding-block:20px;border-top:1px solid #dce8eb}
+.outcome-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:16px 0}
+.outcome-counts div{padding:14px;background:#edf8f6;color:#075c58;border-radius:10px;text-transform:capitalize}
+.outcome-counts strong{display:block;font-size:25px}

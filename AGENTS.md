@@ -1,0 +1,13 @@
+# MediVault AI working rules
+- Save edits to disk throughout work. At each milestone and before any visible credit or session cutoff, checkpoint unfinished work in docs/PROGRESS.md and record changed files, commands, results, blockers and exact resume steps in docs/HANDOFF.md. Never rely on a final warning. Keep secrets out of checkpoints and preserve Git approval rules.
+
+Read this file, docs/PROJECT_CONTEXT.md, docs/PROGRESS.md and docs/HANDOFF.md in order. Check Git status, identify the approved phase and inspect only relevant files. Preserve user changes. Explain architecture, files and scope before coding. Stop after each phase for explicit founder approval.
+
+- Follow docs/ROADMAP.md and the founder's master instructions. Record decisions and reasons. Inform the founder before major architecture, product, cost or security changes.
+- Use approved tools only when needed. Verify Windows compatibility and licensing before installing. Pin tested versions. For additions request approval with purpose, current gap, benefits, limits, security, license, price, operating cost, hardware, Windows support, alternatives, phase, migration and recommendation.
+- No paid services, external data transfers, destructive database changes, commits or pushes without explicit authorization. No purchases, force pushes or history rewrites. Use main for releases, development for integration and feature/phase-NN-name per phase.
+- Synthetic data only. Keep credentials, private files, databases and models outside Git. Never bypass backend authorization. No public record routes. AI has no independent access authority. Follow docs/SECURITY.md.
+- Implement working features only with backing APIs. Label development mocks. Test successes, denials and failures. Review diff, ignored files and secrets. Document actual commands, outcomes and limitations. Mark incomplete if applicable acceptance checks fail.
+- Maintain docs/PROGRESS.md as sole phase status, update handoff, tests, issues and changelog. Avoid rewriting unchanged documents. Report objective, changes by file, technologies and proposals, commands, tests, security, verification steps, issues, blockers, cost, Git state, suggested commit and next phase. Wait for approval.
+
+- For every phase report, append dated pages to docs/PHASE_REPORTS.html while preserving earlier phases. From the root run .\.tools\node-v24.24.0-win-x64\node.exe scripts/export-reports.cjs with the local Playwright Core and Chrome tools. Verify the rendered pages and provide the updated cumulative output/pdf/MediVault-AI-Phase-Reports.pdf as a download in the phase report. Keep the filename stable. The generated PDF stays outside Git.
